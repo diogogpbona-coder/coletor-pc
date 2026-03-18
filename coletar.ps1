@@ -6,3 +6,4 @@ $s = (Get-CimInstance Win32_OperatingSystem).Caption
 $b = @{loja=$l;pc=$env:COMPUTERNAME;so=$s;cpu=$c.Name.Trim();ram_gb=$r;hd_gb=$d;data=(Get-Date -f "yyyy-MM-dd HH:mm")} | ConvertTo-Json -Compress
 $h = @{"ngrok-skip-browser-warning"="1"}
 try { Invoke-RestMethod -Uri "https://cytopathological-maranda-vaunting.ngrok-free.dev" -Method POST -Body $b -ContentType "application/json" -Headers $h | Out-Null; Write-Host "Enviado com sucesso!" -f Green } catch { Write-Host "Erro ao enviar." -f Red }
+
